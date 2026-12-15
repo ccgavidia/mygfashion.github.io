@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>M&amp;G FASHION | Moda Femenina y Estilo Atemporal</title>
+    <meta name="description" content="Tienda oficial M&G FASHION. Moda para damas con catálogo conectado a Google Sheets y pedidos directos por WhatsApp.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            font-family: 'Inter', sans-serif;
+            max-width: 100vw;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-editorial { font-family: 'Playfair Display', serif; }
+        .hover-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(17, 24, 39, 0.08), 0 8px 10px -6px rgba(17, 24, 39, 0.04);
+        }
+        .transition-all { transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .whatsapp-btn { animation: pulse-sage 2.2s infinite; }
+        @keyframes pulse-sage {
+            0% { box-shadow: 0 0 0 0 rgba(156, 168, 142, 0.75); }
+            70% { box-shadow: 0 0 0 14px rgba(156, 168, 142, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(156, 168, 142, 0); }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #toast { transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out; }
+        .toast-show { transform: translate(-50%, 0); opacity: 1; }
+        .toast-hide { transform: translate(-50%, 100%); opacity: 0; }
+    </style>
+</head>
+<body class="bg-white text-[#111827] overflow-x-hidden">
+
+    <!-- Barra Superior -->
+    <div class="bg-[#111827] text-white text-center py-2 px-3 text-[11px] sm:text-sm font-semibold tracking-wider flex flex-wrap justify-center items-center gap-2 sm:gap-3">
+        <span>✨ M&amp;G FASHION — ENVÍOS A TODO EL PERÚ</span>
+        <span id="countdown" class="bg-[#9CA88E] text-white px-2 py-0.5 rounded font-bold text-xs">03:00:00</span>
+    </div>
+
+    <!-- Navbar Blanca -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 py-2 px-3 sm:px-6 md:px-8 flex justify-between items-center gap-2">
+        <a href="#" onclick="window.scrollTo(0,0)" class="flex items-center shrink-0 select-none">
+            <img
+                id="brand-logo"
+                src="https://drive.google.com/thumbnail?id=1uK4vm1in3OfbvwGqbg1g9-aibAj6DFQC&sz=w1000"
+                alt="M&G FASHION"
+                class="h-10 sm:h-12 md:h-14 w-auto object-contain rounded"
+                onerror="this.classList.add('hidden'); document.getElementById('brand-logo-fallback').classList.remove('hidden');"
+            >
+            <span id="brand-logo-fallback" class="hidden font-editorial text-xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+                M<span class="text-[#9CA88E]">&amp;</span>G <span class="text-xs font-sans font-semibold tracking-[0.2em] uppercase">FASHION</span>
+            </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#111827]">
+            <a id="nav-featured" href="#destacados" class="hidden hover:text-[#829073] transition-colors">Destacados</a>
+            <a id="nav-offers" href="#ofertas" class="hidden hover:text-[#829073] transition-colors">Ofertas</a>
+            <a href="#catalogo" class="hover:text-[#829073] transition-colors">Catálogo</a>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+            <a href="https://www.instagram.com/mygfashion17?jplx=MWhwYXcybHJjMGkyeQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram M&G Fashion" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-100 hover:bg-[#9CA88E] text-[#111827] hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-brands fa-instagram text-sm"></i>
+            </a>
+            <a href="https://www.facebook.com/share/1CW1fiqofr/" target="_blank" rel="noopener noreferrer" aria-label="Facebook M&G Fashion" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-100 hover:bg-[#9CA88E] text-[#111827] hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-brands fa-facebook-f text-sm"></i>
+            </a>
+            <a href="https://www.tiktok.com/@mygfashion17?_r=1&_t=ZS-9BZsEPmsZJh" target="_blank" rel="noopener noreferrer" aria-label="TikTok M&G Fashion" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-100 hover:bg-[#9CA88E] text-[#111827] hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-brands fa-tiktok text-sm"></i>
+            </a>
+
+            <button onclick="toggleCart()" aria-label="Abrir carrito" class="relative p-2 text-[#111827] hover:text-[#829073] transition-colors ml-0.5">
+                <i class="fa-solid fa-cart-shopping text-xl sm:text-2xl"></i>
+                <span id="cart-counter" class="absolute top-0.5 right-0 bg-[#9CA88E] text-white text-[11px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow scale-0 transition-transform duration-300">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Carrito Lateral -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-50 hidden opacity-0 transition-opacity duration-300" onclick="toggleCart()"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col border-l border-gray-100">
+        <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-white">
+            <h2 class="text-lg font-bold text-[#111827] font-editorial"><i class="fa-solid fa-cart-shopping mr-2 text-[#9CA88E]"></i>Tu Pedido</h2>
+            <button onclick="toggleCart()" aria-label="Cerrar carrito" class="text-gray-500 hover:text-[#111827] p-2"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar bg-white">
+            <div class="text-center text-gray-400 mt-12">Tu carrito está vacío</div>
+        </div>
+
+        <div class="p-4 border-t border-gray-100 bg-white">
+            <div class="flex justify-between items-center mb-3.5">
+                <span class="font-semibold text-gray-600 text-sm sm:text-base">Total:</span>
+                <span id="cart-total" class="text-xl sm:text-2xl font-black text-[#111827]">S/ 0.00</span>
+            </div>
+            <button onclick="checkoutWhatsApp()" class="w-full bg-[#9CA88E] hover:bg-[#829073] text-white py-3.5 rounded-xl font-bold text-sm sm:text-base flex justify-center items-center gap-2 transition-colors shadow-md">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Pedir por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Modal de Tallas -->
+    <div id="size-modal" class="fixed inset-0 bg-black/60 z-[60] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full transform scale-95 transition-transform duration-300 overflow-hidden border border-gray-100">
+            <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-white">
+                <h3 class="font-bold text-base text-[#111827] font-editorial">Selecciona tu talla</h3>
+                <button onclick="closeSizeModal()" aria-label="Cerrar selector de talla" class="text-gray-400 hover:text-[#111827] p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 sm:p-6 bg-white">
+                <p id="modal-product-name" class="text-sm font-bold text-[#111827] mb-1 text-center"></p>
+                <p id="modal-product-stock" class="text-xs font-semibold text-[#829073] mb-4 text-center"></p>
+                <div id="size-container" class="grid grid-cols-3 gap-2.5 mb-6"></div>
+                <button id="confirm-size-btn" disabled class="w-full bg-[#9CA88E] hover:bg-[#829073] disabled:bg-gray-200 disabled:text-gray-400 text-white py-3 rounded-xl font-bold text-sm transition-colors">
+                    Confirmar y Añadir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrusel de 3 Banners -->
+    <header class="relative w-full h-[48vh] sm:h-[58vh] md:h-[68vh] bg-[#111827] overflow-hidden select-none">
+        <div id="carousel-slides" class="flex h-full transition-transform duration-500 ease-out">
+            <div class="min-w-full h-full relative">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80" alt="Colección M&G Fashion" class="w-full h-full object-cover opacity-55">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#111827]/90 via-[#111827]/35 to-transparent flex flex-col items-center justify-center text-center px-5">
+                    <span class="bg-[#9CA88E] text-white px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-2.5">M&amp;G FASHION</span>
+                    <h2 class="font-editorial text-2xl sm:text-5xl md:text-6xl font-bold text-white mb-2.5 drop-shadow">Moda Femenina con Estilo</h2>
+                    <p class="text-sm sm:text-lg text-gray-200 max-w-xl mb-5">Prendas pensadas para damas en cada momento del día.</p>
+                    <a href="#catalogo" class="bg-[#9CA88E] hover:bg-[#829073] text-white px-7 py-2.5 sm:px-8 sm:py-3 rounded-full font-bold text-sm sm:text-base transition-colors shadow-lg">Ver Catálogo</a>
+                </div>
+            </div>
+            <div class="min-w-full h-full relative">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80" alt="Productos Destacados" class="w-full h-full object-cover opacity-55">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#111827]/90 via-[#111827]/35 to-transparent flex flex-col items-center justify-center text-center px-5">
+                    <span class="bg-[#9CA88E] text-white px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-2.5">DESTACADOS</span>
+                    <h2 class="font-editorial text-2xl sm:text-5xl md:text-6xl font-bold text-white mb-2.5 drop-shadow">Prendas Destacadas</h2>
+                    <p class="text-sm sm:text-lg text-gray-200 max-w-xl mb-5">Lo más buscado de nuestra colección actual.</p>
+                    <a href="#destacados" class="bg-[#9CA88E] hover:bg-[#829073] text-white px-7 py-2.5 sm:px-8 sm:py-3 rounded-full font-bold text-sm sm:text-base transition-colors shadow-lg">Ver Destacados</a>
+                </div>
+            </div>
+            <div class="min-w-full h-full relative">
+                <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1600&q=80" alt="Ofertas Especiales" class="w-full h-full object-cover opacity-55">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#111827]/90 via-[#111827]/35 to-transparent flex flex-col items-center justify-center text-center px-5">
+                    <span class="bg-[#9CA88E] text-white px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-2.5">OFERTAS</span>
+                    <h2 class="font-editorial text-2xl sm:text-5xl md:text-6xl font-bold text-white mb-2.5 drop-shadow">Ofertas Especiales</h2>
+                    <p class="text-sm sm:text-lg text-gray-200 max-w-xl mb-5">Promociones disponibles según stock en tienda.</p>
+                    <a href="#ofertas" class="bg-[#9CA88E] hover:bg-[#829073] text-white px-7 py-2.5 sm:px-8 sm:py-3 rounded-full font-bold text-sm sm:text-base transition-colors shadow-lg">Ver Ofertas</a>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="prevSlide()" aria-label="Banner anterior" class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-[#9CA88E] text-[#111827] hover:text-white w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow transition-colors">
+            <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+        </button>
+        <button onclick="nextSlide()" aria-label="Siguiente banner" class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-[#9CA88E] text-[#111827] hover:text-white w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow transition-colors">
+            <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+        </button>
+
+        <div class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-2" id="carousel-dots">
+            <button onclick="goToSlide(0)" aria-label="Banner 1" class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#9CA88E] transition-all"></button>
+            <button onclick="goToSlide(1)" aria-label="Banner 2" class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white/70 hover:bg-white transition-all"></button>
+            <button onclick="goToSlide(2)" aria-label="Banner 3" class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white/70 hover:bg-white transition-all"></button>
+        </div>
+    </header>
+
+    <!-- Navegación rápida solo en celular -->
+    <div class="flex md:hidden items-center justify-around bg-white border-b border-gray-100 py-2.5 px-2 text-xs font-bold text-[#111827] sticky top-[57px] z-30">
+        <a id="mobile-nav-featured" href="#destacados" class="hidden px-2 py-1 hover:text-[#829073]">Destacados</a>
+        <a id="mobile-nav-offers" href="#ofertas" class="hidden px-2 py-1 hover:text-[#829073]">Ofertas</a>
+        <a href="#catalogo" class="px-2 py-1 hover:text-[#829073]">Catálogo</a>
+    </div>
+
+    <!-- Sección Productos Destacados (se oculta si no hay items con destacado="SI") -->
+    <section id="destacados" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 md:px-8 pt-10 sm:pt-14">
+        <div class="flex items-center justify-between mb-5 sm:mb-6">
+            <div>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#829073]">Selección M&amp;G</span>
+                <h2 class="font-editorial text-xl sm:text-3xl font-bold text-[#111827]">Productos Destacados</h2>
+            </div>
+            <div class="w-10 sm:w-12 h-1 bg-[#9CA88E] rounded"></div>
+        </div>
+        <div id="featured-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+    </section>
+
+    <!-- Sección Ofertas (se oculta si no hay items con oferta="SI") -->
+    <section id="ofertas" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 md:px-8 pt-10 sm:pt-14">
+        <div class="flex items-center justify-between mb-5 sm:mb-6">
+            <div>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#829073]">Promociones</span>
+                <h2 class="font-editorial text-xl sm:text-3xl font-bold text-[#111827]">Ofertas</h2>
+            </div>
+            <div class="w-10 sm:w-12 h-1 bg-[#9CA88E] rounded"></div>
+        </div>
+        <div id="offers-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+    </section>
+
+    <!-- Sección Catálogo -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-3.5 sm:px-6 md:px-8 py-10 sm:py-14">
+        <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#111827] uppercase tracking-wide">Catálogo</h2>
+            <div class="w-16 h-1 bg-[#9CA88E] mx-auto mt-2 rounded"></div>
+        </div>
+
+        <!-- Buscador y Filtros -->
+        <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-gray-100 mb-6 sm:mb-8 space-y-3">
+            <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3 sm:gap-4">
+                <div class="flex lg:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-1 lg:pb-0" id="category-filters">
+                    <button onclick="filterCategory('todos', this)" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 bg-[#111827] text-white rounded-lg font-bold text-xs sm:text-sm transition-colors">Todos</button>
+                    <button onclick="filterCategory('vestidos', this)" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 bg-gray-100 text-[#111827] hover:bg-gray-200 rounded-lg font-semibold text-xs sm:text-sm transition-colors">Vestidos</button>
+                    <button onclick="filterCategory('blusas', this)" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 bg-gray-100 text-[#111827] hover:bg-gray-200 rounded-lg font-semibold text-xs sm:text-sm transition-colors">Blusas</button>
+                    <button onclick="filterCategory('conjuntos', this)" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 bg-gray-100 text-[#111827] hover:bg-gray-200 rounded-lg font-semibold text-xs sm:text-sm transition-colors">Conjuntos</button>
+                    <button onclick="filterCategory('pantalones', this)" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 bg-gray-100 text-[#111827] hover:bg-gray-200 rounded-lg font-semibold text-xs sm:text-sm transition-colors">Pantalones</button>
+                    <button onclick="filterCategory('faldas', this)" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 bg-gray-100 text-[#111827] hover:bg-gray-200 rounded-lg font-semibold text-xs sm:text-sm transition-colors">Faldas</button>
+                    <button onclick="filterCategory('abrigos', this)" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 bg-gray-100 text-[#111827] hover:bg-gray-200 rounded-lg font-semibold text-xs sm:text-sm transition-colors">Abrigos</button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+                    <div class="relative w-full sm:w-60">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs sm:text-sm"></i>
+                        <input id="search-input" type="text" oninput="renderProducts()" placeholder="Buscar prenda..." class="w-full pl-9 pr-3.5 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#9CA88E]">
+                    </div>
+                    <select id="style-filter" onchange="renderProducts()" class="w-full sm:w-auto px-3.5 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm font-semibold text-[#111827] focus:outline-none focus:border-[#9CA88E] cursor-pointer">
+                        <option value="todos">Todos los Estilos</option>
+                        <option value="elegante">Elegante</option>
+                        <option value="casual">Casual</option>
+                        <option value="oficina">Oficina</option>
+                        <option value="fiesta">Fiesta</option>
+                        <option value="básicos">Básicos</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Principal -->
+        <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6">
+            <div class="text-center py-14 col-span-full">
+                <i class="fa-solid fa-circle-notch fa-spin text-4xl text-[#9CA88E] mb-3"></i>
+                <h3 class="font-editorial text-lg font-bold text-[#111827]">Conectando con la tienda...</h3>
+            </div>
+        </div>
+
+        <!-- Sin Resultados -->
+        <div id="no-results" class="hidden text-center py-12">
+            <i class="fa-solid fa-shirt text-4xl text-gray-300 mb-3"></i>
+            <h3 class="font-editorial text-lg font-bold text-[#111827]">No encontramos prendas con ese filtro</h3>
+            <button onclick="resetFilters()" class="mt-3 text-[#829073] font-bold text-sm hover:underline">Ver todo el catálogo</button>
+        </div>
+    </section>
+
+    <!-- Garantías -->
+    <section class="bg-white border-t border-gray-100 py-10 sm:py-12">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8 text-center">
+            <div class="p-4 sm:p-5 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                <i class="fa-solid fa-truck-fast text-2xl sm:text-3xl text-[#9CA88E] mb-2.5"></i>
+                <h4 class="font-bold text-sm sm:text-base text-[#111827]">Envíos a Todo el Perú</h4>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1">Atención segura hasta tu domicilio.</p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                <i class="fa-solid fa-shield-halved text-2xl sm:text-3xl text-[#9CA88E] mb-2.5"></i>
+                <h4 class="font-bold text-sm sm:text-base text-[#111827]">Control de Stock Real</h4>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1">Disponibilidad actualizada en tiempo real.</p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl text-[#9CA88E] mb-2.5"></i>
+                <h4 class="font-bold text-sm sm:text-base text-[#111827]">Atención por WhatsApp</h4>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1">Pedidos directos al +51 937239434.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer con Redes Sociales -->
+    <footer class="bg-[#111827] text-gray-300 py-8 text-center text-sm px-4">
+        <div class="flex justify-center mb-3">
+            <img
+                src="https://drive.google.com/thumbnail?id=1uK4vm1in3OfbvwGqbg1g9-aibAj6DFQC&sz=w1000"
+                alt="M&G FASHION"
+                class="h-12 sm:h-14 w-auto object-contain rounded"
+                onerror="this.classList.add('hidden');"
+            >
+        </div>
+
+        <div class="flex justify-center items-center gap-4 my-4">
+            <a href="https://www.instagram.com/mygfashion17?jplx=MWhwYXcybHJjMGkyeQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#9CA88E] text-white flex items-center justify-center transition-colors">
+                <i class="fa-brands fa-instagram text-lg"></i>
+            </a>
+            <a href="https://www.facebook.com/share/1CW1fiqofr/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#9CA88E] text-white flex items-center justify-center transition-colors">
+                <i class="fa-brands fa-facebook-f text-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@mygfashion17?_r=1&_t=ZS-9BZsEPmsZJh" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#9CA88E] text-white flex items-center justify-center transition-colors">
+                <i class="fa-brands fa-tiktok text-lg"></i>
+            </a>
+        </div>
+
+        <p class="text-xs text-gray-400">© 2026 M&amp;G FASHION. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+        <a href="https://wa.me/51937239434?text=Hola%20M%26G%20FASHION%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20prendas." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de ventas" class="whatsapp-btn bg-[#9CA88E] hover:bg-[#829073] text-white w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-2xl sm:text-3xl shadow-xl transition-colors">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 bg-[#111827] text-white px-4 py-2.5 sm:px-5 sm:py-3 rounded-full shadow-2xl flex items-center gap-2 z-50 toast-hide pointer-events-none max-w-[90vw]">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-[#9CA88E] shrink-0"></i>
+        <span id="toast-msg" class="font-semibold text-xs sm:text-sm truncate">Actualizado</span>
+    </div>
+
+    <script>
+        const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbyVDXPj1BeJE8H7zpK5y8gr5fxehOsIqmla26O092JmettCyZVqh7zlSBATpMuryAHZCw/exec";
+        const WHATSAPP_NUMBER = "51937239434";
+
+        let productDatabase = [];
+        let currentCategory = 'todos';
+        let cart = [];
+        let currentSlide = 0;
+        let selectedProduct = null;
+        let selectedSize = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+            startCarouselAutoplay();
+            enableTouchCarousel();
+            fetchProducts();
+        });
+
+        function updateCarousel() {
+            const track = document.getElementById('carousel-slides');
+            const dots = document.querySelectorAll('#carousel-dots button');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, idx) => {
+                dot.className = idx === currentSlide
+                    ? 'w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#9CA88E] transition-all'
+                    : 'w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white/70 hover:bg-white transition-all';
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % 3;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + 3) % 3;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function startCarouselAutoplay() {
+            setInterval(nextSlide, 5000);
+        }
+
+        function enableTouchCarousel() {
+            const header = document.querySelector('header');
+            let touchStartX = 0;
+            header.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            header.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 45) {
+                    if (diff < 0) nextSlide();
+                    else prevSlide();
+                }
+            }, { passive: true });
+        }
+
+        function normalizeImageUrl(url) {
+            if (!url) return 'https://placehold.co/600x800/f8fafc/111827?text=M%26G+FASHION';
+            const str = String(url).trim();
+            const matchId = str.match(/file\/d\/([a-zA-Z0-9_-]+)/) || str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (matchId) {
+                return `https://drive.google.com/thumbnail?id=${matchId[1]}&sz=w1000`;
+            }
+            return str;
+        }
+
+        async function fetchProducts() {
+            try {
+                const response = await fetch(`${GOOGLE_SHEETS_URL}?action=read`);
+                if (!response.ok) throw new Error('Respuesta de red no válida');
+                const rawData = await response.json();
+                if (!Array.isArray(rawData)) throw new Error('Formato JSON inválido');
+
+                productDatabase = rawData
+                    .filter(item => item && (item.name || item.id))
+                    .map((item, idx) => {
+                        const parsedStock = parseInt(item.stock, 10);
+                        return {
+                            id: item.id || (idx + 1),
+                            name: String(item.name || 'Prenda M&G').trim(),
+                            price: parseFloat(item.price) || 0,
+                            oldPrice: (item.oldPrice !== '' && item.oldPrice !== null && item.oldPrice !== undefined) ? parseFloat(item.oldPrice) : null,
+                            category: String(item.category || '').toLowerCase().trim(),
+                            estilo: String(item.estilo || '').toLowerCase().trim(),
+                            img: normalizeImageUrl(item.img),
+                            tag: String(item.tag || '').trim(),
+                            tagBg: String(item.tagBg || 'bg-[#9CA88E]').trim(),
+                            tallas: String(item.tallas || 'S, M, L').trim(),
+                            stock: Number.isNaN(parsedStock) ? 0 : Math.max(0, parsedStock),
+                            destacado: String(item.destacado || 'NO').toUpperCase().trim(),
+                            oferta: String(item.oferta || 'NO').toUpperCase().trim()
+                        };
+                    });
+
+                renderFeaturedAndOffers();
+                renderProducts();
+            } catch (err) {
+                console.error('Error cargando inventario:', err);
+                document.getElementById('product-grid').innerHTML = `
+                    <div class="text-center py-12 col-span-full bg-white rounded-2xl border border-gray-100 px-4">
+                        <i class="fa-solid fa-triangle-exclamation text-3xl sm:text-4xl text-[#9CA88E] mb-3"></i>
+                        <h3 class="font-editorial text-base sm:text-lg font-bold text-[#111827]">Error de conexión</h3>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1">Verifica los permisos de tu Web App en Google Apps Script ("Cualquier persona").</p>
+                    </div>`;
+            }
+        }
+
+        function createProductCard(product) {
+            const outOfStock = product.stock <= 0;
+            const priceFormatted = product.price.toFixed(2);
+            const oldPriceHtml = (product.oldPrice && product.oldPrice > product.price)
+                ? `<span class="text-xs sm:text-sm text-gray-400 line-through mr-1.5">S/ ${product.oldPrice.toFixed(2)}</span>`
+                : '';
+
+            const badgeText = outOfStock ? 'AGOTADO' : product.tag;
+            const badgeBg = outOfStock ? 'bg-[#111827]' : (product.tagBg || 'bg-[#9CA88E]');
+            const tagHtml = badgeText
+                ? `<span class="absolute top-3 left-3 z-10 ${badgeBg} text-white text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">${badgeText}</span>`
+                : '';
+
+            const stockLabel = outOfStock
+                ? `<span class="text-[10px] sm:text-xs font-bold text-red-600">Sin stock</span>`
+                : `<span class="text-[10px] sm:text-xs font-semibold text-[#829073]">STOCK: ${product.stock}</span>`;
+
+            const card = document.createElement('div');
+            card.className = 'hover-card transition-all bg-white p-2.5 sm:p-3.5 rounded-2xl shadow-sm border border-gray-100 flex flex-col h-full fade-in group';
+            card.innerHTML = `
+                <div class="relative overflow-hidden rounded-xl mb-3 bg-gray-100 aspect-[3/4] w-full">
+                    <img src="${product.img}" alt="${product.name}" loading="lazy"
+                        class="w-full h-full object-cover object-top ${outOfStock ? 'opacity-55' : 'group-hover:scale-105'} transition-transform duration-500"
+                        onerror="this.src='https://placehold.co/600x800/f8fafc/111827?text=M%26G+FASHION'">
+                    ${tagHtml}
+                </div>
+                <div class="flex-1 flex flex-col">
+                    <div class="flex justify-between items-center text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 gap-1">
+                        <span class="truncate">${product.category || 'Dama'}</span>
+                        <span class="shrink-0">${stockLabel}</span>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-bold text-[#111827] leading-snug mb-1 line-clamp-2">${product.name}</h3>
+                    <p class="text-xs text-gray-500 capitalize mb-2.5">${product.estilo || ''}</p>
+                    <div class="mt-auto pt-2.5 border-t border-gray-100">
+                        <div class="flex flex-wrap items-baseline mb-2.5">
+                            ${oldPriceHtml}
+                            <span class="text-base sm:text-xl font-black text-[#111827]">S/ ${priceFormatted}</span>
+                        </div>
+                        ${outOfStock
+                            ? `<button disabled class="w-full bg-gray-200 text-gray-500 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm cursor-not-allowed">Agotado</button>`
+                            : `<button onclick="openSizeModal(${product.id})" class="w-full bg-[#9CA88E] hover:bg-[#829073] text-white py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors flex justify-center items-center gap-1.5 sm:gap-2 shadow-sm">
+                                <i class="fa-solid fa-cart-plus"></i> Añadir
+                               </button>`
+                        }
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderFeaturedAndOffers() {
+            const featuredSection = document.getElementById('destacados');
+            const featuredGrid = document.getElementById('featured-grid');
+            const navFeatured = document.getElementById('nav-featured');
+            const mobileNavFeatured = document.getElementById('mobile-nav-featured');
+
+            const offersSection = document.getElementById('ofertas');
+            const offersGrid = document.getElementById('offers-grid');
+            const navOffers = document.getElementById('nav-offers');
+            const mobileNavOffers = document.getElementById('mobile-nav-offers');
+
+            const featuredItems = productDatabase.filter(p => p.destacado === 'SI');
+            const offerItems = productDatabase.filter(p => p.oferta === 'SI');
+
+            featuredGrid.innerHTML = '';
+            if (featuredItems.length > 0) {
+                featuredSection.classList.remove('hidden');
+                if (navFeatured) navFeatured.classList.remove('hidden');
+                if (mobileNavFeatured) mobileNavFeatured.classList.remove('hidden');
+                featuredItems.slice(0, 4).forEach(p => featuredGrid.appendChild(createProductCard(p)));
+            } else {
+                featuredSection.classList.add('hidden');
+                if (navFeatured) navFeatured.classList.add('hidden');
+                if (mobileNavFeatured) mobileNavFeatured.classList.add('hidden');
+            }
+
+            offersGrid.innerHTML = '';
+            if (offerItems.length > 0) {
+                offersSection.classList.remove('hidden');
+                if (navOffers) navOffers.classList.remove('hidden');
+                if (mobileNavOffers) mobileNavOffers.classList.remove('hidden');
+                offerItems.slice(0, 4).forEach(p => offersGrid.appendChild(createProductCard(p)));
+            } else {
+                offersSection.classList.add('hidden');
+                if (navOffers) navOffers.classList.add('hidden');
+                if (mobileNavOffers) mobileNavOffers.classList.add('hidden');
+            }
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const searchQuery = (document.getElementById('search-input').value || '').toLowerCase().trim();
+            const selectedStyle = (document.getElementById('style-filter').value || 'todos').toLowerCase().trim();
+
+            grid.innerHTML = '';
+            let visibleCount = 0;
+
+            productDatabase.forEach(product => {
+                const matchCategory = currentCategory === 'todos' || product.category === currentCategory;
+                const matchStyle = selectedStyle === 'todos' || product.estilo === selectedStyle;
+                const matchSearch = !searchQuery
+                    || product.name.toLowerCase().includes(searchQuery)
+                    || product.category.toLowerCase().includes(searchQuery)
+                    || product.estilo.toLowerCase().includes(searchQuery);
+
+                if (matchCategory && matchStyle && matchSearch) {
+                    visibleCount++;
+                    grid.appendChild(createProductCard(product));
+                }
+            });
+
+            document.getElementById('no-results').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function filterCategory(category, btnElement) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn shrink-0 px-3.5 sm:px-4 py-2 bg-gray-100 text-[#111827] hover:bg-gray-200 rounded-lg font-semibold text-xs sm:text-sm transition-colors';
+            });
+            btnElement.className = 'filter-btn shrink-0 px-3.5 sm:px-4 py-2 bg-[#111827] text-white rounded-lg font-bold text-xs sm:text-sm transition-colors';
+            renderProducts();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('style-filter').value = 'todos';
+            const firstBtn = document.querySelector('.filter-btn');
+            if (firstBtn) filterCategory('todos', firstBtn);
+            else renderProducts();
+        }
+
+        function openSizeModal(productId) {
+            const product = productDatabase.find(p => String(p.id) === String(productId));
+            if (!product || product.stock <= 0) return;
+
+            const inCartTotal = cart
+                .filter(i => String(i.id) === String(product.id))
+                .reduce((sum, i) => sum + i.qty, 0);
+
+            const remaining = product.stock - inCartTotal;
+            if (remaining <= 0) {
+                showToast(`Ya alcanzaste el stock máximo (${product.stock}) de ${product.name}`, 'error');
+                return;
+            }
+
+            selectedProduct = product;
+            selectedSize = null;
+
+            document.getElementById('modal-product-name').innerText = product.name;
+            document.getElementById('modal-product-stock').innerText = `Disponibles para añadir: ${remaining}`;
+
+            const sizeContainer = document.getElementById('size-container');
+            const confirmBtn = document.getElementById('confirm-size-btn');
+            sizeContainer.innerHTML = '';
+            confirmBtn.disabled = true;
+
+            const sizes = product.tallas
+                ? product.tallas.split(',').map(s => s.trim()).filter(Boolean)
+                : ['XS', 'S', 'M', 'L', 'XL'];
+
+            sizes.forEach(size => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'size-btn py-2.5 border-2 border-gray-200 rounded-lg font-bold text-sm text-[#111827] hover:border-[#9CA88E] transition-colors';
+                btn.innerText = size;
+                btn.onclick = () => {
+                    selectedSize = size;
+                    document.querySelectorAll('.size-btn').forEach(b => {
+                        b.className = 'size-btn py-2.5 border-2 border-gray-200 rounded-lg font-bold text-sm text-[#111827] hover:border-[#9CA88E] transition-colors';
+                    });
+                    btn.className = 'size-btn py-2.5 border-2 border-[#9CA88E] bg-[#9CA88E] text-white rounded-lg font-bold text-sm transition-colors';
+                    confirmBtn.disabled = false;
+                };
+                sizeContainer.appendChild(btn);
+            });
+
+            confirmBtn.onclick = () => {
+                if (!selectedSize) return;
+                addToCart(selectedProduct, selectedSize);
+                closeSizeModal();
+            };
+
+            const modal = document.getElementById('size-modal');
+            const box = modal.querySelector('div');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                box.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeSizeModal() {
+            const modal = document.getElementById('size-modal');
+            const box = modal.querySelector('div');
+            modal.classList.add('opacity-0');
+            box.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 250);
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                renderCart();
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 250);
+            }
+        }
+
+        function addToCart(product, size) {
+            const totalForProduct = cart
+                .filter(i => String(i.id) === String(product.id))
+                .reduce((sum, i) => sum + i.qty, 0);
+
+            if (totalForProduct >= product.stock) {
+                showToast(`Stock máximo alcanzado (${product.stock})`, 'error');
+                return;
+            }
+
+            const uniqueCartId = `${product.id}-${size}`;
+            const existing = cart.find(i => i.uniqueCartId === uniqueCartId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    uniqueCartId,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    img: product.img,
+                    size,
+                    maxStock: product.stock,
+                    qty: 1
+                });
+            }
+
+            updateCartCounter();
+            renderCart();
+            showToast(`${product.name} (${size}) añadido`);
+        }
+
+        function updateQuantity(uniqueCartId, delta) {
+            const item = cart.find(i => i.uniqueCartId === uniqueCartId);
+            if (!item) return;
+
+            if (delta > 0) {
+                const totalForProduct = cart
+                    .filter(i => String(i.id) === String(item.id))
+                    .reduce((sum, i) => sum + i.qty, 0);
+                if (totalForProduct >= item.maxStock) {
+                    showToast(`Solo hay ${item.maxStock} unidades disponibles`, 'error');
+                    return;
+                }
+            }
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.uniqueCartId !== uniqueCartId);
+            }
+            updateCartCounter();
+            renderCart();
+        }
+
+        function removeFromCart(uniqueCartId) {
+            cart = cart.filter(i => i.uniqueCartId !== uniqueCartId);
+            updateCartCounter();
+            renderCart();
+        }
+
+        function updateCartCounter() {
+            const counter = document.getElementById('cart-counter');
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            counter.innerText = totalQty;
+            if (totalQty > 0) {
+                counter.classList.remove('scale-0');
+                counter.classList.add('scale-100');
+            } else {
+                counter.classList.remove('scale-100');
+                counter.classList.add('scale-0');
+            }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="text-center text-gray-400 mt-12"><i class="fa-solid fa-bag-shopping text-4xl mb-2 opacity-40"></i><br>Tu carrito está vacío</div>';
+                totalEl.innerText = 'S/ 0.00';
+                return;
+            }
+
+            container.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                container.innerHTML += `
+                    <div class="flex gap-3 bg-white p-3 rounded-xl border border-gray-100 shadow-sm relative">
+                        <img src="${item.img}" alt="${item.name}" class="w-16 h-20 object-cover object-top rounded-lg bg-gray-100" onerror="this.src='https://placehold.co/100x120?text=Img'">
+                        <div class="flex-1 pr-5">
+                            <h4 class="font-bold text-sm text-[#111827] leading-tight">${item.name}</h4>
+                            <p class="text-xs text-gray-500 mt-0.5">Talla: <strong>${item.size}</strong></p>
+                            <p class="text-sm font-black text-[#829073] mt-1">S/ ${subtotal.toFixed(2)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity('${item.uniqueCartId}', -1)" class="w-7 h-7 rounded bg-gray-100 hover:bg-gray-200 text-[#111827] font-bold text-xs">-</button>
+                                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                                <button onclick="updateQuantity('${item.uniqueCartId}', 1)" class="w-7 h-7 rounded bg-gray-100 hover:bg-gray-200 text-[#111827] font-bold text-xs">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart('${item.uniqueCartId}')" aria-label="Eliminar prenda" class="absolute top-2.5 right-2.5 text-gray-300 hover:text-red-500 p-1"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>
+                `;
+            });
+
+            totalEl.innerText = `S/ ${total.toFixed(2)}`;
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Tu carrito está vacío', 'error');
+                return;
+            }
+
+            let message = '*¡Hola equipo M&G FASHION!* 🛍️\nQuiero confirmar el siguiente pedido:\n\n';
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                message += `• ${item.qty}x ${item.name} (Talla: ${item.size}) — S/ ${subtotal.toFixed(2)}\n`;
+            });
+
+            message += `\n💰 *Total a pagar: S/ ${total.toFixed(2)}*\n¿Me confirman disponibilidad y métodos de pago?`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toast-msg');
+            const icon = document.getElementById('toast-icon');
+            text.innerText = msg;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-xmark text-red-400'
+                : 'fa-solid fa-circle-check text-[#9CA88E]';
+            toast.classList.remove('toast-hide');
+            toast.classList.add('toast-show');
+            setTimeout(() => {
+                toast.classList.remove('toast-show');
+                toast.classList.add('toast-hide');
+            }, 2800);
+        }
+
+        function startCountdown() {
+            const endTime = new Date().getTime() + (3 * 60 * 60 * 1000);
+            setInterval(() => {
+                const diff = Math.max(0, endTime - new Date().getTime());
+                const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+                const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+                document.getElementById('countdown').innerText = `${h}:${m}:${s}`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
